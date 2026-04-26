@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package crypto.v1;
+
+option go_package = "github.com/jadersonmarc/credvault/api-gateway/pkg/cryptopb";
+
+
+service CryptoService {
+  rpc IssueCredential(IssueCredentialRequest) returns (IssueCredentialResponse);
+  rpc VerifyCredential(VerifyCredentialRequest) returns (VerifyCredentialResponse);
+  rpc CreateDID(CreateDIDRequest) returns (CreateDIDResponse);
+}
+
+message CreateDIDRequest {
+  string entity_id = 1;
+  string method    = 2;
+}
+
+message CreateDIDResponse {
+  string did        = 1;
+  string document   = 2;
+  string private_key = 3;
+}
+
+message IssueCredentialRequest {
+  string issuer_did      = 1;
+  string subject_did     = 2;
+  string credential_type = 3;
+  string claims_json     = 4;
+  string expiration_date = 5;
+  string issuer_key      = 6;
+}
+
+message IssueCredentialResponse {
+  string credential_id = 1;
+  string vc_json       = 2;
+  string proof         = 3;
+}
+
+message VerifyCredentialRequest {
+  string vc_json    = 1;
+  string issuer_did = 2;
+}
+
+message VerifyCredentialResponse {
+  bool   valid           = 1;
+  string reason          = 2;
+  string credential_type = 3;
+  string expiration_date = 4;
+  string subject_did     = 5;
+}
